@@ -1,0 +1,26 @@
+<div class="filters" data-controller="filters">
+  <!-- Show all link -->
+  <%= link_to developers_path, 
+      class: "filter-pill #{'active' if params[:technology].blank?}", 
+      data: { 
+        action: "click->filters#toggle",
+        filter: "all",
+        turbo_action: "advance"
+      } do %>
+    Todos
+  <% end %>
+  
+  <% if @technologies&.any? %>
+    <% @technologies.each_with_index do |tech, index| %>
+      <%= link_to developers_path(technology: tech.slug), 
+          class: "filter-pill #{'active' if params[:technology] == tech.slug}", 
+          data: { 
+            action: "click->filters#toggle",
+            filter: tech.slug,
+            turbo_action: "advance"
+          } do %>
+        <%= tech.name %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

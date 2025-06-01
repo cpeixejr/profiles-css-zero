@@ -1,0 +1,21 @@
+<section class="developers-section" id="developers">
+  <div class="container">
+    <h2 class="section-title">
+      <%= @section_title || "Desenvolvedores em Destaque" %>
+    </h2>
+    
+    <div class="developers-grid" data-controller="developers" data-developers-target="grid">
+      <% if @developers&.any? %>
+        <%= render partial: "developer_card", collection: @developers, as: :developer %>
+      <% else %>
+        <%= render "empty_state" %>
+      <% end %>
+    </div>
+    
+    <% if @developers&.respond_to?(:total_pages) && @developers.total_pages > 1 %>
+      <div class="pagination-wrapper">
+        <%= paginate @developers, theme: 'custom' %>
+      </div>
+    <% end %>
+  </div>
+</section>

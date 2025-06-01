@@ -1,0 +1,23 @@
+<div class="empty-state">
+  <div class="empty-state-icon">
+    🔍
+  </div>
+  <h3 class="empty-state-title">Nenhum desenvolvedor encontrado</h3>
+  <p class="empty-state-message">
+    <% if params[:search].present? %>
+      Não encontramos desenvolvedores para "<strong><%= params[:search] %></strong>".
+      <br>
+      Tente usar termos diferentes ou 
+      <%= link_to "limpar a busca", developers_path, class: "link" %>.
+    <% elsif params[:technology].present? %>
+      Não encontramos desenvolvedores especialistas em 
+      <strong><%= params[:technology].humanize %></strong>.
+      <br>
+      <%= link_to "Ver todos os desenvolvedores", developers_path, class: "link" %>.
+    <% else %>
+      Ainda não temos desenvolvedores cadastrados nesta seção.
+      <br>
+      <%= link_to "Seja o primeiro!", new_user_registration_path, class: "btn btn-primary" %>
+    <% end %>
+  </p>
+</div>

@@ -1,0 +1,17 @@
+<div class="search-container" data-controller="search">
+  <%= form_with url: developers_path, method: :get, local: true, class: "search-form" do |form| %>
+    <%= form.text_field :search, 
+        placeholder: "Buscar por nome, tecnologia ou localização...",
+        class: "search-input",
+        value: params[:search],
+        data: { 
+          search_target: "input",
+          action: "input->search#filter turbo:submit-end->search#clearLoading"
+        } %>
+  <% end %>
+  
+  <!-- Loading indicator -->
+  <div class="search-loading" data-search-target="loading" style="display: none;">
+    <div class="spinner"></div>
+  </div>
+</div>

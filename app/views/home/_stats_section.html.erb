@@ -1,0 +1,25 @@
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" data-controller="counter" data-counter-target="<%= @stats&.dig(:developers) || 1200 %>">
+        <h3 data-counter-target="number"><%= number_with_delimiter(@stats&.dig(:developers) || 1200) %>+</h3>
+        <p>Desenvolvedores Cadastrados</p>
+      </div>
+      
+      <div class="stat-item" data-controller="counter" data-counter-target="<%= @stats&.dig(:projects) || 850 %>">
+        <h3 data-counter-target="number"><%= number_with_delimiter(@stats&.dig(:projects) || 850) %>+</h3>
+        <p>Projetos Realizados</p>
+      </div>
+      
+      <div class="stat-item" data-controller="counter" data-counter-target="<%= @stats&.dig(:technologies) || 45 %>">
+        <h3 data-counter-target="number"><%= @stats&.dig(:technologies) || 45 %>+</h3>
+        <p>Tecnologias Diferentes</p>
+      </div>
+      
+      <div class="stat-item" data-controller="counter" data-counter-target="<%= @stats&.dig(:satisfaction) || 98 %>">
+        <h3 data-counter-target="number"><%= @stats&.dig(:satisfaction) || 98 %>%</h3>
+        <p>Taxa de Satisfação</p>
+      </div>
+    </div>
+  </div>
+</section>
